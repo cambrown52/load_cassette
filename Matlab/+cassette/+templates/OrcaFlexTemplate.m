@@ -13,29 +13,62 @@ classdef OrcaFlexTemplate < cassette.templates.Template
     end
     properties (SetAccess=private)
         hub_height
+        ofxinstance
+        ofxtoken
+        ofxdata
     end
     methods
-        function m=get.ofxmodel(obj)
-            if isempty(obj.ofxmodel)
-                m=ofxModel();
-                m.NewVariationModel(obj.file);
-                obj.ofxmodel=m;
-            else
-                m=obj.ofxmodel;
+        function obj=OrcaFlexTemplate(file,name)
+            arguments
+                file (1,1) string {mustBeFile}
+                name (1,1) string =string(missing)
             end
+            obj@cassette.templates.Template(file,name)
+            
+            obj.ofxinstance=cassette.Utils.OrcaFlex.OrcaFlexInstanceCoordinator();
+            obj.load_ofxdata()
+
         end
+        function load_ofxdata(obj)
+            [token,model]=obj.ofxinstance.acquire();
+            model.NewVariationModel(obj.file);
+            obj.ofxdata=model.SaveDataMem();
+            obj.ofxinstance.release(token)
+        end
+        function save_ofxdata(obj)
+            obj.ofxdata=obj.ofxmodel.SaveDataMem();
+        end
+        
+        function open_ofxmodel(obj)
+            [token,model]=obj.ofxinstance.acquire();
+            
+            model.LoadDataMem(obj.ofxdata);
+            obj.ofxmodel=model;
+            obj.ofxtoken=token;
+        end
+        function close_ofxmodel(obj)
+            obj.ofxinstance.release(obj.ofxtoken)
+            obj.ofxmodel=[];
+            obj.ofxtoken=[];
+        end
+        % function m=get.ofxmodel(obj)
+        %     if isempty(obj.ofxmodel)
+        %         m=ofxModel();
+        %         m.NewVariationModel(obj.file);
+        %         obj.ofxmodel=m;
+        %     else
+        %         m=obj.ofxmodel;
+        %     end
+        % end
         function new_obj = new_case(obj,name,folder)
             arguments
                 obj
                 name (1,1) string
                 folder (1,1) string
             end
-
             new_obj=copy(obj);
             new_obj.name=name;
             new_obj.file=fullfile(folder,name+"."+obj.outputtype );
-            new_obj.ofxmodel=ofxModel();
-            new_obj.ofxmodel.NewVariationModel(obj.file);
         end
 
 
@@ -44,11 +77,15 @@ classdef OrcaFlexTemplate < cassette.templates.Template
                 obj (1,1) cassette.templates.OrcaFlexTemplate
             end
             % write contents into file
+            obj.open_ofxmodel()
             obj.ofxmodel.SaveData(obj.file)
+            obj.close_ofxmodel()
         end
         function result=merge(template,simulation,outputfolder)
 
             result=template.new_case(simulation.name,outputfolder);
+            
+            result.open_ofxmodel()
 
             % replace various properties
             I=length(simulation.conditions);
@@ -68,6 +105,9 @@ classdef OrcaFlexTemplate < cassette.templates.Template
             end
 
             result.metadata=simulation.to_struct();
+
+            result.save_ofxdata()
+            result.close_ofxmodel()
             
         end
         function wtg=get.ofxturbine(obj)
