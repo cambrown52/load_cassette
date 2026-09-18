@@ -8,7 +8,7 @@ end
 cassette.Utils.mustBeDegrees(direction)
 
 
-contents=["source: cassette.Utils.write_regular_seafile Regular: H="+string(H)+"m, T="+string(T)+"Hz, theta="+string(direction)+"deg"
+contents=["source: cassette.Utils.write_regular_seafile Regular: H="+string(H)+"m, T="+string(T)+"s, theta="+string(direction)+"deg"
 "identifier: "+string(datetime("now"))
 "duration: 0"
 "funit: Hz"
@@ -19,7 +19,7 @@ contents=["source: cassette.Utils.write_regular_seafile Regular: H="+string(H)+"
 "phase method: rnd"
 "dir method: det"
 "components:"
-sprintf("%f,%f,%f,0",H/2,1/T,direction*pi/180)];
+sprintf("%f,%f,%f,0",1/T,H/2,direction*pi/180)];
 
 writelines(contents,filepath)
 
