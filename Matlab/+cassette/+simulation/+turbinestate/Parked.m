@@ -2,13 +2,19 @@ classdef Parked< cassette.simulation.turbinestate.BaseState
     %OPERATION Summary of this class goes here
     %   Detailed explanation goes here
 
-    properties
-
+    properties (Hidden)
+        default_parkedpitchangle = 90
     end
 
+
     methods
-        function obj = Parked(yaw)
-            obj@cassette.simulation.turbinestate.BaseState(yaw)
+
+        function obj = Parked(yaw,parkedpitchangle)
+            arguments
+                yaw
+                parkedpitchangle (1,1) double =NaN
+            end
+            obj@cassette.simulation.turbinestate.BaseState(yaw,parkedpitchangle)
         end
     end
     methods
@@ -26,13 +32,30 @@ classdef Parked< cassette.simulation.turbinestate.BaseState
 
             % set yaw error
             template.replaceProperty("INIMD",obj.yaw*pi/180)
+
+            % set idling pitch angle
+            if ~isempty(obj.pitchangle)
+                template.replaceProperty("PARKPITCH",obj.pitchangle*pi/180)
+                % error('Varying from default idling pitch angle is not yet implemented for Bladed.')
+            end
         end
         function to_orcaflex(obj,template)
+            wtg=template.ofxturbine;
             template.ofxnacelle.InitialRotation3=obj.yaw;
-            template.ofxturbine.GeneratorMode="Specified rotation";
-            template.ofxturbine.GeneratorMotionController=0;
-            template.ofxturbine.PitchController="(none)";
+            wtg.GeneratorMode="Specified torque";
+            wtg.GeneratorTorqueController=0;
+            wtg.GeneratorMode="Specified rotation";
+            wtg.GeneratorMotionController=0;
+            wtg.PitchController="(none)";
+            wtg.PitchControlMode='Common';
+            if ~isempty(obj.pitchangle)
+                wtg.InitialPitch(1)=obj.pitchangle;
+            else
+                wtg.InitialPitch(1)=obj.default_parkedpitchangle;
+            end
+            wtg.DOFsSolvedIn="Inertial frame";
             template.ofxturbine.IncludedInduction="None";
+
         end
     end
 end

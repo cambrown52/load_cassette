@@ -34,7 +34,8 @@ classdef Idling < cassette.simulation.turbinestate.BaseState
 
             % set idling pitch angle
             if ~isempty(obj.pitchangle)
-                error('Varying from default idling pitch angle is not yet implemented for Bladed.')
+                template.replaceProperty("IDLEPITCH",obj.pitchangle*pi/180)
+                % error('Varying from default idling pitch angle is not yet implemented for Bladed.')
             end
         end
         function to_orcaflex(obj,template)
