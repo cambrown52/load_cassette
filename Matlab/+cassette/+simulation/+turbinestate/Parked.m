@@ -27,6 +27,13 @@ classdef Parked< cassette.simulation.turbinestate.BaseState
             % set yaw error
             template.replaceProperty("INIMD",obj.yaw*pi/180)
         end
+        function to_gtsim(obj,template)
+            template.data{"controller"}{"control_status"}="parked";
+            template.data{"controller"}{"type"}="NoController";
+            template.data{"system"}{"initial"}{"pitch0"}=obj.pitchangle;
+            template.data{"system"}{"initial"}{"rotor_speed0"}=0;
+
+        end
         function to_orcaflex(obj,template)
             template.ofxnacelle.InitialRotation3=obj.yaw;
             template.ofxturbine.GeneratorMode="Specified rotation";

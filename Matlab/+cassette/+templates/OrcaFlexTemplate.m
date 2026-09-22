@@ -119,10 +119,5 @@ classdef OrcaFlexTemplate < cassette.templates.Template
         end
     end
 
-    % methods (Static)
-    %     function obj=default()
-    %         [mfiledir,~,~]=fileparts(mfilename);
-    %         obj=cassette.templates.OrcaFlexTemplate(fullfile(mfiledir,"OrcaFlexDefault.yml"));
-    %     end
-    % end
+
 end

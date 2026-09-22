@@ -37,7 +37,13 @@ classdef RegularWaves < cassette.simulation.condition.BaseCondition
             env.WaveHeight=obj.H;
             env.WavePeriod=obj.T;
         end
-
+        function to_gtsim(obj,template)
+            template.data{"hydrodyn_fsi"}{"waves"}{"type"}="linear_airy";
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"wave_height"}=obj.H;
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"wave_period"}=obj.T;
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"direction"}=obj.direction*pi/180; %assume radians Todo: check units
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"write_sea_file"}=true;
+        end
         function to_bladed(obj,template)
             folder=fileparts(template.file);
             seafile=fullfile(folder,obj.name+".SEA");

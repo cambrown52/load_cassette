@@ -17,6 +17,13 @@ classdef SteadyWind < cassette.simulation.wind.BaseWind
             template.WINDSEL=template.moduleSteadyWind(obj.speed,template.RCON.HEIGHT,obj.direction*pi/180);
             template.replaceProperty("WSHEAR",obj.shear)
         end
+        function to_gtsim(obj,template)
+            template.data{"wind"}{"wind_type"}="nwp";
+            template.data{"wind"}{"wind_direction"}=obj.direction;
+            template.data{"wind"}{"wind_speed_mean"}=obj.speed;
+            template.data{"wind"}{"wind_shear_law"}=obj.shear;
+            template.data{"wind"}{"air_density"}=obj.density;
+        end
         function to_orcaflex(obj,template)
             env=template.ofxmodel.environment;
 
