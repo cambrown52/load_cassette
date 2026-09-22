@@ -19,7 +19,7 @@ classdef SteadyWind < cassette.simulation.wind.BaseWind
         end
         function to_gtsim(obj,template)
             template.data{"wind"}{"wind_type"}="nwp";
-            template.data{"wind"}{"wind_direction"}=obj.direction;
+            template.data{"wind"}{"wind_direction"}=obj.direction*pi/180;
             template.data{"wind"}{"wind_speed_mean"}=obj.speed;
             template.data{"wind"}{"wind_shear_law"}=obj.shear;
             template.data{"wind"}{"air_density"}=obj.density;
