@@ -26,7 +26,7 @@ classdef RegularWaves < cassette.simulation.condition.BaseCondition
         end
 
         function n=get.name(obj)
-            n=sprintf("H%02.1fm_T%02.0s_dir%03.0fdeg",obj.H,obj.T,obj.direction);
+            n=sprintf("H%02.1fm_T%02.0f_dir%03.0fdeg",obj.H,obj.T,obj.direction);
         end
 
         function to_orcaflex(obj,template)
