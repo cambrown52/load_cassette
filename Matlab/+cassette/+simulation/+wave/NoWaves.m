@@ -43,6 +43,14 @@ classdef NoWaves < cassette.simulation.condition.BaseCondition
 
             template.replaceXMLProperty("SpectrumFilePath",seafile);
         end
+        function to_gtsim(obj,template)
+            % template.data{"hydrodyn_fsi"}{"waves"}{"type"}="none";        
+            template.data{"hydrodyn_fsi"}{"waves"}{"type"}="linear_airy";
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"wave_height"}=0.01;
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"wave_period"}=10;
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"direction"}=0;
+            template.data{"hydrodyn_fsi"}{"waves"}{"linear_airy"}{"write_sea_file"}=false;
+        end
         function to_orcaflex(obj,template)
             env=template.ofxmodel.environment;
             env.NumberOfWaveTrains=1;
