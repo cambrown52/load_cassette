@@ -31,7 +31,7 @@ classdef GTSimTemplate < cassette.templates.Template
 
             new_obj=copy(obj);
             new_obj.name=name;
-            new_obj.file=fullfile(folder,name+"."+obj.outputtype );
+            new_obj.file=fullfile(folder,name,name+"."+obj.outputtype );
             
 
         end
@@ -43,7 +43,7 @@ classdef GTSimTemplate < cassette.templates.Template
             arguments
                 obj (1,1) cassette.templates.GTSimTemplate
             end
-            writedictionary(obj.data,obj.file,"FileType","json","PrettyPrint",true)
+            writedictionary(obj.data,obj.file,"FileType","json","PrettyPrint",true,"PreserveInfAndNaN",false)
         end
 
         function result=merge(template,simulation,outputfolder)
@@ -51,7 +51,7 @@ classdef GTSimTemplate < cassette.templates.Template
             result=template.new_case(simulation.name,outputfolder);
 
             % add path
-            result.data{"output"}{"output_path"}=outputfolder;
+            result.data{"output"}{"output_path"}=fullfile(outputfolder,simulation.name);
             result.data{"output"}{"prefix_name"}=simulation.name;
 
             % replace various properties

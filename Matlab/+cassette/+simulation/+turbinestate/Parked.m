@@ -42,7 +42,12 @@ classdef Parked< cassette.simulation.turbinestate.BaseState
         function to_gtsim(obj,template)
             template.data{"controller"}{"control_status"}="parked";
             template.data{"controller"}{"type"}="NoController";
-            template.data{"system"}{"initial"}{"pitch0"}=obj.pitchangle;
+            template.data{"system"}{"initial"}{"yaw0"}=obj.yaw*pi/180;
+            if ~isempty(obj.pitchangle)
+                template.data{"system"}{"initial"}{"pitch0"}=[1,1,1]*obj.pitchangle*pi/180;
+            else
+                template.data{"system"}{"initial"}{"pitch0"}=[1,1,1]*obj.default_parkedpitchangle*pi/180;
+            end
             template.data{"system"}{"initial"}{"rotor_speed0"}=0;
 
         end

@@ -32,7 +32,7 @@ classdef SimulationTime < cassette.simulation.condition.BaseCondition
             template.data{"output"}{"start_output"}=obj.initialization_time;
             template.data{"output"}{"stop_output"}=obj.total_time;
             template.data{"output"}{"output_buff"}=obj.output_buffer;
-            template.data{"system"}{"time"}{"time_length"}=obj.total_time;
+            template.data{"system"}{"time"}("time_length")=obj.total_time;
 
         end
         function to_orcaflex(obj,template)
