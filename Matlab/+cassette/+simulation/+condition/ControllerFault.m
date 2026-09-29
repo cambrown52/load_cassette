@@ -21,5 +21,9 @@ classdef ControllerFault < cassette.simulation.condition.BaseCondition
             template.replaceProperty("FAULTTIME",obj.time,module="DISCON")
             template.replaceProperty("FAULTVAL",obj.value,module="DISCON")
         end
+        function to_orcaflex(obj,template)
+            template.ofxturbine.SetTag("FaultTime",string(obj.time))
+            template.ofxturbine.SetTag("FaultValue",string(obj.value))
+        end
     end
 end
