@@ -32,7 +32,7 @@ classdef SteadyWind < cassette.simulation.wind.BaseWind
             env.WindDirection=obj.direction;
 
             if obj.shear==0
-                env.VerticalWindVariationFactor='~';
+                env.VerticalWindVariationFactor=ofx.OrcinaDefaultReal;
             else
                 hh=template.hub_height;
                 D=template.rotor_diameter;

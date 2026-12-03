@@ -52,6 +52,7 @@ classdef Idling < cassette.simulation.turbinestate.BaseState
             end
             wtg.IncludedInduction="None";
             wtg.DOFsSolvedIn="Inertial frame";
+            wtg.InitialRotorAngVel=0;
         end
     end
 end
